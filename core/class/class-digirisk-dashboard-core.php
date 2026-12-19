@@ -85,7 +85,9 @@ class Class_Digirisk_Dashboard_Core extends \eoxia\Singleton_Util {
 			}
 		}
 
-		require PLUGIN_DIGIRISK_PATH . '/core/view/main-header.view.php';
+		if ( defined( 'PLUGIN_DIGIRISK_PATH' ) && file_exists( PLUGIN_DIGIRISK_PATH . '/core/view/main-header.view.php' ) ) {
+			require PLUGIN_DIGIRISK_PATH . '/core/view/main-header.view.php';
+		}
 	}
 
 	/**

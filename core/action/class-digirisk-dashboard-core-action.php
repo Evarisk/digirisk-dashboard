@@ -66,7 +66,9 @@ class Class_Digirisk_Dashboard_Action {
 	 * @since 0.1.0
 	 */
 	public function callback_admin_enqueue_scripts_css() {
-		wp_enqueue_style( 'digi-style', PLUGIN_DIGIRISK_URL . 'core/assets/css/style.css', array(), \eoxia\Config_Util::$init['digirisk']->version );
+		if ( defined( 'PLUGIN_DIGIRISK_URL' ) && ! empty( \eoxia\Config_Util::$init['digirisk'] ) ) {
+			wp_enqueue_style( 'digi-style', PLUGIN_DIGIRISK_URL . 'core/assets/css/style.css', array(), \eoxia\Config_Util::$init['digirisk']->version );
+		}
 		wp_enqueue_style( 'digirisk-dashboard-style', PLUGIN_DIGIRISK_DASHBOARD_URL . 'core/assets/css/style.min.css', array(), \eoxia\Config_Util::$init['digirisk_dashboard']->version );
 	}
 
@@ -88,10 +90,11 @@ class Class_Digirisk_Dashboard_Action {
 	 * @since 0.1.0
 	 */
 	public function callback_admin_enqueue_scripts_js() {
-		wp_enqueue_script( 'digi-script', PLUGIN_DIGIRISK_URL . 'core/assets/js/backend.min.js', array(), \eoxia\Config_Util::$init['digirisk']->version, false );
-		wp_enqueue_script( 'digi-script-owl-carousel', PLUGIN_DIGIRISK_URL . 'core/assets/js/owl.carousel.min.js', array(), \eoxia\Config_Util::$init['digirisk']->version, false );
-		wp_enqueue_script( 'digi-autosize-script', PLUGIN_DIGIRISK_URL . 'core/assets/js/autosize.min.js', array(), \eoxia\Config_Util::$init['digirisk']->version, false );
-
+		if ( defined( 'PLUGIN_DIGIRISK_URL' ) && ! empty( \eoxia\Config_Util::$init['digirisk'] ) ) {
+			wp_enqueue_script( 'digi-script', PLUGIN_DIGIRISK_URL . 'core/assets/js/backend.min.js', array(), \eoxia\Config_Util::$init['digirisk']->version, false );
+			wp_enqueue_script( 'digi-script-owl-carousel', PLUGIN_DIGIRISK_URL . 'core/assets/js/owl.carousel.min.js', array(), \eoxia\Config_Util::$init['digirisk']->version, false );
+			wp_enqueue_script( 'digi-autosize-script', PLUGIN_DIGIRISK_URL . 'core/assets/js/autosize.min.js', array(), \eoxia\Config_Util::$init['digirisk']->version, false );
+		}
 
 		wp_enqueue_script( 'digirisk-dashboard-script', PLUGIN_DIGIRISK_DASHBOARD_URL . 'core/assets/js/backend.min.js', array(), \eoxia\Config_Util::$init['digirisk_dashboard']->version, false );
 	}
@@ -206,7 +209,9 @@ class Class_Digirisk_Dashboard_Action {
 			foreach ( $sites as $site ) {
 				if ( (int) $site->blog_id !== (int) $current_blog_id ) {
 					switch_to_blog( $site->blog_id );
-					\digi\Handle_Model_Class::g()->upload_model( $type, $file_path );
+					if ( class_exists( '\digi\Handle_Model_Class' ) ) {
+						\digi\Handle_Model_Class::g()->upload_model( $type, $file_path );
+					}
 				}
 			}
 
