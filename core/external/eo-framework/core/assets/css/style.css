@@ -259,6 +259,265 @@
 }
 
 /*--------------------------------------------------------------
+# Core Modules
+--------------------------------------------------------------*/
+.eo-custom-page #adminmenuwrap,
+.eo-custom-page #wpadminbar,
+.eo-custom-page #adminmenumain,
+.eo-custom-page #screen-meta-links,
+.eo-custom-page #wpfooter {
+  display: none !important;
+}
+
+body.eo-custom-page.admin-bar {
+  position: relative;
+  top: -32px;
+}
+
+body.eo-custom-page #wpcontent {
+  margin-left: 0 !important;
+  padding-left: 0;
+}
+
+body.eo-custom-page .nav-wrap {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 200px;
+  height: 100%;
+  -webkit-transition: all 0.2s ease-out;
+  transition: all 0.2s ease-out;
+}
+
+body.eo-custom-page .nav-wrap::before {
+  display: block;
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200px;
+  height: 100%;
+  background: #1c1d1b;
+  z-index: -1;
+  -webkit-transition: all 0.2s ease-out;
+  transition: all 0.2s ease-out;
+}
+
+body.eo-custom-page .nav-wrap #logo {
+  padding: 0.5em;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.eo-custom-page .nav-wrap #logo h1 {
+  height: 100px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  margin: 0;
+}
+
+body.eo-custom-page .nav-wrap #logo a {
+  margin: auto;
+}
+
+body.eo-custom-page .nav-wrap #logo img {
+  max-width: 50px;
+  width: 100%;
+  -webkit-transition: all 0.2s ease-out;
+  transition: all 0.2s ease-out;
+}
+
+body.eo-custom-page .nav-wrap .nav-menu.nav-bottom {
+  margin-top: 2em;
+}
+
+body.eo-custom-page .nav-wrap.wrap-reduce {
+  width: 40px;
+}
+
+body.eo-custom-page .nav-wrap.wrap-reduce::before {
+  width: 40px;
+}
+
+body.eo-custom-page .nav-wrap.wrap-reduce .nav-menu.nav-bottom .item {
+  padding: 0;
+}
+
+/** Menu elements */
+body.eo-custom-page .nav-menu .item {
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+body.eo-custom-page .nav-menu .item:focus {
+  outline: none;
+}
+
+body.eo-custom-page .nav-menu .item:hover > div {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+body.eo-custom-page .nav-menu .item.item-active > div {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+body.eo-custom-page .nav-menu .item > div {
+  padding: 0.7em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  -webkit-transition: all 0.2s ease-out;
+  transition: all 0.2s ease-out;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+
+body.eo-custom-page .nav-menu .item .nav-icon {
+  margin-right: 0.6em;
+  min-width: 20px;
+  line-height: 1.3;
+}
+
+body.eo-custom-page .nav-menu .item .item-label {
+  -webkit-transition: all 0.2s ease-out;
+  transition: all 0.2s ease-out;
+  white-space: nowrap;
+}
+
+body.eo-custom-page .nav-wrap.wrap-reduce .nav-menu .item > div {
+  text-align: center;
+}
+
+body.eo-custom-page .nav-wrap.wrap-reduce .nav-menu .item .item-label {
+  opacity: 0;
+  pointer-events: none;
+  -webkit-transform: translateX(-10px);
+  transform: translateX(-10px);
+}
+
+body.eo-custom-page .nav-wrap.wrap-reduce .nav-menu .item .nav-icon {
+  margin-right: 0;
+}
+
+/** Menu du bas */
+body.eo-custom-page .nav-menu.nav-bottom .item {
+  padding: 0 0.6em;
+  display: block;
+  margin-bottom: 0.5em;
+}
+
+body.eo-custom-page .nav-menu.nav-bottom .item > div {
+  border-bottom: 0;
+}
+
+body.eo-custom-page .nav-menu.nav-bottom .item:not(.minimize-menu) > div {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border-radius: 6px;
+}
+
+body.eo-custom-page .nav-menu.nav-bottom .item:not(.minimize-menu):hover > div {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+body.eo-custom-page .nav-menu.nav-bottom .item.minimize-menu > div {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+body.eo-custom-page .nav-menu.nav-bottom .item.minimize-menu:hover > div {
+  background: none;
+  color: white;
+}
+
+body.eo-custom-page .nav-menu.nav-bottom .item.minimize-menu .item-label {
+  -webkit-transition: none;
+  transition: none;
+}
+
+body.eo-custom-page .content-wrap {
+  margin-left: 200px;
+  padding: 0;
+  -webkit-transition: all 0.2s ease-out;
+  transition: all 0.2s ease-out;
+}
+
+body.eo-custom-page .content-wrap.content-reduce {
+  margin-left: 40px;
+}
+
+body.eo-custom-page .content-wrap #top-header {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  padding: 1em;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+body.eo-custom-page .content-wrap #top-header ul, body.eo-custom-page .content-wrap #top-header li {
+  margin: 0;
+}
+
+body.eo-custom-page .content-wrap #top-header .nav-left {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  max-width: 70%;
+  margin: auto 0 auto 0;
+}
+
+body.eo-custom-page .content-wrap #top-header .nav-left > * {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+body.eo-custom-page .content-wrap #top-header .nav-right {
+  max-width: 30%;
+  margin: auto 0 auto auto;
+}
+
+body.eo-custom-page .content-wrap #top-header .nav-bottom {
+  width: 100%;
+  margin-top: 0.5em;
+}
+
+body.eo-custom-page .content-wrap #top-header .nav-left .page-title {
+  font-size: 22px;
+  margin-right: 0.6em;
+}
+
+body.eo-custom-page .content-wrap #top-header .nav-left .nav-header li {
+  margin: 0;
+}
+
+body.eo-custom-page .content-wrap #top-header .nav-right .navigation-avatar img {
+  border-radius: 50%;
+}
+
+body.eo-custom-page .content-wrap .eo-wrap {
+  margin: 0;
+}
+
+body.eo-custom-page .content-wrap .wpeo-wrap {
+  margin: 0;
+  padding: 1em;
+}
+
+body.eo-custom-page .content-wrap .wpeo-box {
+  background: #fff;
+  padding: 1.4em;
+}
+
+/*--------------------------------------------------------------
 # Modules
 --------------------------------------------------------------*/
 /*--------------------------------------------------------------
@@ -2999,6 +3258,19 @@
   text-decoration: none;
 }
 
+.wpeo-dropdown .dropdown-item .dropdown-result-title, .wpeo-dropdown .dropdown-item .dropdown-result-subtitle {
+  display: block;
+}
+
+.wpeo-dropdown .dropdown-item .dropdown-result-title {
+  font-size: 14px;
+}
+
+.wpeo-dropdown .dropdown-item .dropdown-result-subtitle {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.5);
+}
+
 /** Taille */
 .wpeo-dropdown.dropdown-small .dropdown-content {
   width: 60px;
@@ -3032,6 +3304,29 @@
 
 .wpeo-dropdown.dropdown-right .dropdown-content {
   right: 0;
+}
+
+.wpeo-dropdown.dropdown-horizontal.dropdown-left .dropdown-content {
+  left: 100%;
+}
+
+.wpeo-dropdown.dropdown-horizontal.dropdown-right .dropdown-content {
+  right: 100%;
+}
+
+/** Sens */
+.wpeo-dropdown.dropdown-horizontal .dropdown-content {
+  top: 0;
+  width: auto !important;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
 }
 
 /** Disable */
@@ -3316,6 +3611,7 @@
 .wpeo-form .form-element .form-field {
   -webkit-transition: all 0.2s ease-out;
   transition: all 0.2s ease-out;
+  border-radius: 0;
 }
 
 .wpeo-form .form-element .form-field:hover {
@@ -5345,6 +5641,46 @@
   min-width: 300px;
 }
 
+.wpeo-table.table-flex .table-cell.table-325 {
+  max-width: 325px;
+  min-width: 325px;
+}
+
+.wpeo-table.table-flex .table-cell.table-350 {
+  max-width: 350px;
+  min-width: 350px;
+}
+
+.wpeo-table.table-flex .table-cell.table-375 {
+  max-width: 375px;
+  min-width: 375px;
+}
+
+.wpeo-table.table-flex .table-cell.table-400 {
+  max-width: 400px;
+  min-width: 400px;
+}
+
+.wpeo-table.table-flex .table-cell.table-425 {
+  max-width: 425px;
+  min-width: 425px;
+}
+
+.wpeo-table.table-flex .table-cell.table-450 {
+  max-width: 450px;
+  min-width: 450px;
+}
+
+.wpeo-table.table-flex .table-cell.table-475 {
+  max-width: 475px;
+  min-width: 475px;
+}
+
+.wpeo-table.table-flex .table-cell.table-500 {
+  max-width: 500px;
+  min-width: 500px;
+}
+
 .wpeo-table.table-flex .table-cell.table-full {
   width: 100%;
 }
@@ -5539,7 +5875,7 @@
 	.wpeo-util-hidden -> Masque l'élément
 --------------------------------------------------------------*/
 .wpeo-util-hidden {
-  display: none;
+  display: none !important;
 }
 
 /*--------------------------------------------------------------
