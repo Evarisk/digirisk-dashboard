@@ -41,6 +41,12 @@ class Class_Site_Action {
 	}
 
 	public function check_statut() {
+		check_ajax_referer( 'sites_child_check_statut' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
+
 		$id      = ! empty( $_POST['id'] ) ? (int) $_POST['id'] : 0;
 		$blog_id = ! empty( $_POST['blog-id'] ) ? (int) $_POST['blog-id'] : 0;
 
@@ -91,22 +97,34 @@ class Class_Site_Action {
 	public function ajax_edit_site() {
 		check_ajax_referer( 'ajax_edit_site' );
 
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
+
+		global $wpdb;
+
 		$site_id         = ! empty( $_POST['id'] ) ? (int) $_POST['id'] : 0;
-		$url             = ! empty( $_POST['url'] ) ? esc_url_raw( $_POST['url'] ) : '';
-		$unique_key      = ! empty( $_POST['unique_key'] ) ? sanitize_text_field( $_POST['unique_key'] ) : '';
-	 	$auth_user       = ! empty( $_POST['auth_user'] ) ? sanitize_text_field( $_POST['auth_user'] ) : '';
-		$auth_password   = ! empty( $_POST['auth_password'] ) ? sanitize_text_field( $_POST['auth_password'] ) : '';
+		$url             = ! empty( $_POST['url'] ) ? esc_url_raw( wp_unslash( $_POST['url'] ) ) : '';
+		$unique_key      = ! empty( $_POST['unique_key'] ) ? sanitize_text_field( wp_unslash( $_POST['unique_key'] ) ) : '';
+		$auth_user       = ! empty( $_POST['auth_user'] ) ? sanitize_text_field( wp_unslash( $_POST['auth_user'] ) ) : '';
+		$auth_password   = ! empty( $_POST['auth_password'] ) ? sanitize_text_field( wp_unslash( $_POST['auth_password'] ) ) : '';
 		$manage_htpasswd = ( isset( $_POST['manage_htpasswd'] ) && 'true' === $_POST['manage_htpasswd'] ) ? true : false;
 
 		$error_message = '';
 
 		if ( empty( $url ) || empty( $unique_key ) ) {
 			$error_message = __( 'Veuillez saisir l\'url du site et la clé unique', 'digirisk-dashboard' );
+		} elseif ( ! wp_http_validate_url( $url ) ) {
+			$error_message = __( 'L\'URL saisie est invalide.', 'digirisk-dashboard' );
 		}
 
 		$last_id  = 0;
 		$site_key = \eoxia\Config_Util::$init['digirisk_dashboard']->site->site_key;
 		$sites    = get_option( $site_key, array() );
+
+		if ( '' === $auth_password && ! empty( $site_id ) && ! empty( $sites[ $site_id ]['auth_password'] ) ) {
+			$auth_password = $sites[ $site_id ]['auth_password'];
+		}
 
 		if ( empty( $error_message ) ) {
 			$already_exist = false;
@@ -206,6 +224,12 @@ class Class_Site_Action {
 	}
 
 	public function ajax_load_edit_site() {
+		check_ajax_referer( 'load_edit_site' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
+
 		$id = ! empty( $_POST['id'] ) ? (int) $_POST['id'] : 0;
 
 		if ( empty( $id ) ) {
@@ -234,6 +258,12 @@ class Class_Site_Action {
 	 * @since 0.2.0
 	 */
 	public function ajax_delete_site() {
+		check_ajax_referer( 'ajax_delete_site' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
+
 		$id = ! empty( $_POST['id'] ) ? (int) $_POST['id'] : 0;
 
 		if ( empty( $id ) ) {

@@ -52,7 +52,7 @@ window.eoxiaJS.upload.init = function() {
  * @version 1.0.0
  */
 window.eoxiaJS.upload.event = function() {
-	jQuery( document ).on( 'click', '.media:not(.loading), .upload:not(.loading)', window.eoxiaJS.upload.openPopup );
+	jQuery( document ).on( 'click', 'span.media:not(.loading), .upload:not(.loading)', window.eoxiaJS.upload.openPopup );
 	jQuery( document ).on( 'click', '.media-modal-content, .media-toolbar, .media-modal-close, .media-button-insert', function( event ) { event.stopPropagation(); } );
 };
 
@@ -362,13 +362,13 @@ window.eoxiaJS.gallery.checkIsFeaturedMedia = function( fileID ) {
 	var mainFeaturedMediaID = jQuery( '.wpeo-gallery input.main-thumbnail-id' ).val();
 
 	if ( mainFeaturedMediaID == fileID ) {
-		jQuery( '.wpeo-gallery .featured-thumbnail i' ).removeClass( 'fa-star-o' );
-		jQuery( '.wpeo-gallery .featured-thumbnail i' ).addClass( 'fa-star' );
+		jQuery( '.wpeo-gallery .featured-thumbnail i' ).removeClass( 'far' );
+		jQuery( '.wpeo-gallery .featured-thumbnail i' ).addClass( 'fas' );
 	} else {
-		jQuery( '.wpeo-gallery .featured-thumbnail i' ).removeClass( 'fa-star' );
-		jQuery( '.wpeo-gallery .featured-thumbnail i' ).addClass( 'fa-star-o' );
+		jQuery( '.wpeo-gallery .featured-thumbnail i' ).removeClass( 'fas' );
+		jQuery( '.wpeo-gallery .featured-thumbnail i' ).addClass( 'far' );
 	}
-}
+};
 
 /**
  * Le callback en cas de réussite à la requête Ajax "dissociate_file".

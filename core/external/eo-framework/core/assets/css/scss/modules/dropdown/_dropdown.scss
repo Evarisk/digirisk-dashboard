@@ -45,6 +45,17 @@
 		display: block;
 		color: rgba(0,0,0,0.7);
 		text-decoration: none;
+
+		.dropdown-result-title, .dropdown-result-subtitle {
+			display: block;
+		}
+		.dropdown-result-title {
+			font-size: 14px;
+		}
+		.dropdown-result-subtitle {
+			font-size: 12px;
+			color: rgba(0,0,0,0.5);
+		}
 	}
 }
 
@@ -81,6 +92,24 @@
 	}
 	&.dropdown-right .dropdown-content {
 		right: 0;
+	}
+
+	&.dropdown-horizontal.dropdown-left .dropdown-content {
+		left: 100%;
+	}
+	&.dropdown-horizontal.dropdown-right .dropdown-content {
+		right: 100%;
+	}
+}
+
+/** Sens */
+.wpeo-dropdown {
+	&.dropdown-horizontal .dropdown-content {
+		top: 0;
+		width: auto !important;
+		display: flex;
+		flex-wrap: nowrap;
+		flex-direction: row;
 	}
 }
 

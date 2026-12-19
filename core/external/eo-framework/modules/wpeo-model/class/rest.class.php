@@ -39,17 +39,9 @@ if ( ! class_exists( '\eoxia\Rest_Class' ) ) {
 		 * @return string The rest api base for current element
 		 */
 		public function check_cap( $cap, $request ) {
-			$can = apply_filters( 'eo_model_check_cap', true, $request );
+			$can = apply_filters( 'eo_model_check_cap', current_user_can( 'manage_options' ), $request, $cap );
 
-			if ( ! $can ) {
-				return false;
-			}
-
-			if ( ( ! in_array( $_SERVER['REMOTE_ADDR'], Config_Util::$init['eo-framework']->wpeo_model->allowed_ip_for_unauthentified_access_rest, true ) ) && ! current_user_can( $this->capabilities[ 'get' ] ) ) {
-				return false;
-			}
-
-			return true;
+			return (bool) $can;
 		}
 
 		/**
@@ -74,8 +66,11 @@ if ( ! class_exists( '\eoxia\Rest_Class' ) ) {
 			$element_namespace = new \ReflectionClass( get_called_class() );
 			register_rest_route( $element_namespace->getNamespaceName() . '/v' . Config_Util::$init['eo-framework']->wpeo_model->api_version, '/' . $this->base . '/schema', array(
 				array(
-					'method'   => \WP_REST_Server::READABLE,
-					'callback' => array( $this, 'get_schema' ),
+					'methods'             => \WP_REST_Server::READABLE,
+					'callback'            => array( $this, 'get_schema' ),
+					'permission_callback' => function( $request ) {
+						return Rest_Class::g()->check_cap( 'get', $request );
+					},
 				),
 			) );
 
@@ -98,7 +93,7 @@ if ( ! class_exists( '\eoxia\Rest_Class' ) ) {
 
 			register_rest_route( $element_namespace->getNamespaceName() . '/v' . Config_Util::$init['eo-framework']->wpeo_model->api_version, '/' . $this->base . '/(?P<id>[\d]+)', array(
 				array(
-					'method'              => \WP_REST_Server::READABLE,
+					'methods'             => \WP_REST_Server::READABLE,
 					'callback'            => array( $this, 'get_from_parent' ),
 					'permission_callback' => function( $request ){
 						return Rest_Class::g()->check_cap( 'get', $request );
@@ -115,10 +110,10 @@ if ( ! class_exists( '\eoxia\Rest_Class' ) ) {
 
 			register_rest_route( $element_namespace->getNamespaceName() . '/v' . Config_Util::$init['eo-framework']->wpeo_model->api_version, '/' . $this->base . 's/(?P<id>[\d]+)', array(
 				array(
-					'method'              => \WP_REST_Server::READABLE,
+					'methods'             => \WP_REST_Server::READABLE,
 					'callback'            => array( $this, 'get_parent_from_parent' ),
 					'permission_callback' => function( $request ){
-						return Rest_Class::g()->check_cap( $request, 'get' );
+						return Rest_Class::g()->check_cap('get', $request );
 					}
 				),
 			), true );

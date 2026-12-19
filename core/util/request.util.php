@@ -56,12 +56,16 @@ class Request_Util extends \eoxia\Singleton_Util {
 			$headers['Authorization'] = 'Basic ' . base64_encode( $auth_basic['auth_user'] . ':' . $auth_basic['auth_password'] );
 		}
 
+		if ( ! wp_http_validate_url( $api_url ) ) {
+			return false;
+		}
+
 		$data_request = array(
 			'method'   => 'POST',
 			'headers'  => $headers,
-			'sslverify' => false,
+			'sslverify' => apply_filters( 'digirisk_dashboard_sslverify', true ),
 			'blocking'  => true,
-			'body'      => json_encode( $data ),
+			'body'      => wp_json_encode( $data ),
 		);
 
 		$request = wp_remote_post( $api_url, $data_request );
@@ -88,7 +92,11 @@ class Request_Util extends \eoxia\Singleton_Util {
 	 * @return array|boolean   Retournes les données de la requête ou false.
 	 */
 	public static function get( $api_url, $hash ) {
-		$api_url . '?hash=' . $hash;
+		$api_url = add_query_arg( 'hash', rawurlencode( (string) $hash ), $api_url );
+
+		if ( ! wp_http_validate_url( $api_url ) ) {
+			return false;
+		}
 
 		$request = wp_remote_get( $api_url );
 

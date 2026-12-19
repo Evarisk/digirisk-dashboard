@@ -61,7 +61,7 @@ defined( 'ABSPATH' ) || exit; ?>
 			<div class="form-element">
 				<span class="form-label">Htpasswd Password</span>
 				<label class="form-field-container">
-					<input type="password" class="form-field" name="auth_password" autocomplete="off" value="<?php echo ! empty( $edit_site ) ? esc_attr( $edit_site['auth_password'] ) : ''; ?>" />
+					<input type="password" class="form-field" name="auth_password" autocomplete="new-password" value="" placeholder="<?php echo ! empty( $edit_site['auth_password'] ) ? esc_attr__( '•••••••• (inchangé si vide)', 'digirisk-dashboard' ) : ''; ?>" />
 				</label>
 			</div>
 		</div>

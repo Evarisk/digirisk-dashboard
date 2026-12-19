@@ -26,11 +26,19 @@ use digirisk_dashboard\Class_Digirisk_Dashboard_Core; ?>
 	<div class="digi-tools-main-container">
 		<div class="wpeo-gridlayout grid-2">
 			<?php
-			\eoxia\View_Util::exec( 'digirisk', 'handle_model', 'main', array(
-				'list_type_document'    => $list_type_document,
-				'list_document_default' => $list_document_default,
-				'dashboard'             => true,
-			) );
+			if ( ! empty( \eoxia\Config_Util::$init['digirisk'] ) ) :
+				\eoxia\View_Util::exec( 'digirisk', 'handle_model', 'main', array(
+					'list_type_document'    => $list_type_document,
+					'list_document_default' => $list_document_default,
+					'dashboard'             => true,
+				) );
+			else :
+				?>
+				<div class="notice notice-info inline">
+					<p><?php esc_html_e( 'Le plugin DigiRisk doit être activé sur ce site pour gérer les modèles ODT.', 'digirisk-dashboard' ); ?></p>
+				</div>
+				<?php
+			endif;
 			?>
 		</div>
 	</div>

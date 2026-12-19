@@ -66,7 +66,9 @@ class Class_Digirisk_Dashboard_Action {
 	 * @since 0.1.0
 	 */
 	public function callback_admin_enqueue_scripts_css() {
-		wp_enqueue_style( 'digi-style', PLUGIN_DIGIRISK_URL . 'core/assets/css/style.css', array(), \eoxia\Config_Util::$init['digirisk']->version );
+		if ( defined( 'PLUGIN_DIGIRISK_URL' ) && ! empty( \eoxia\Config_Util::$init['digirisk'] ) ) {
+			wp_enqueue_style( 'digi-style', PLUGIN_DIGIRISK_URL . 'core/assets/css/style.css', array(), \eoxia\Config_Util::$init['digirisk']->version );
+		}
 		wp_enqueue_style( 'digirisk-dashboard-style', PLUGIN_DIGIRISK_DASHBOARD_URL . 'core/assets/css/style.min.css', array(), \eoxia\Config_Util::$init['digirisk_dashboard']->version );
 	}
 
@@ -88,10 +90,11 @@ class Class_Digirisk_Dashboard_Action {
 	 * @since 0.1.0
 	 */
 	public function callback_admin_enqueue_scripts_js() {
-		wp_enqueue_script( 'digi-script', PLUGIN_DIGIRISK_URL . 'core/assets/js/backend.min.js', array(), \eoxia\Config_Util::$init['digirisk']->version, false );
-		wp_enqueue_script( 'digi-script-owl-carousel', PLUGIN_DIGIRISK_URL . 'core/assets/js/owl.carousel.min.js', array(), \eoxia\Config_Util::$init['digirisk']->version, false );
-		wp_enqueue_script( 'digi-autosize-script', PLUGIN_DIGIRISK_URL . 'core/assets/js/autosize.min.js', array(), \eoxia\Config_Util::$init['digirisk']->version, false );
-
+		if ( defined( 'PLUGIN_DIGIRISK_URL' ) && ! empty( \eoxia\Config_Util::$init['digirisk'] ) ) {
+			wp_enqueue_script( 'digi-script', PLUGIN_DIGIRISK_URL . 'core/assets/js/backend.min.js', array(), \eoxia\Config_Util::$init['digirisk']->version, false );
+			wp_enqueue_script( 'digi-script-owl-carousel', PLUGIN_DIGIRISK_URL . 'core/assets/js/owl.carousel.min.js', array(), \eoxia\Config_Util::$init['digirisk']->version, false );
+			wp_enqueue_script( 'digi-autosize-script', PLUGIN_DIGIRISK_URL . 'core/assets/js/autosize.min.js', array(), \eoxia\Config_Util::$init['digirisk']->version, false );
+		}
 
 		wp_enqueue_script( 'digirisk-dashboard-script', PLUGIN_DIGIRISK_DASHBOARD_URL . 'core/assets/js/backend.min.js', array(), \eoxia\Config_Util::$init['digirisk_dashboard']->version, false );
 	}
@@ -145,7 +148,13 @@ class Class_Digirisk_Dashboard_Action {
 	 * @since 0.2.0
 	 */
 	public function callback_load_tab() {
-		$type = ! empty( $_POST['type'] ) ? sanitize_text_field( $_POST['type'] ) : '';
+		check_ajax_referer( 'digi_dashboard_load_tab' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
+
+		$type = ! empty( $_POST['type'] ) ? sanitize_text_field( wp_unslash( $_POST['type'] ) ) : '';
 		$view = '';
 
 		ob_start();
@@ -182,17 +191,27 @@ class Class_Digirisk_Dashboard_Action {
 	public function callback_apply_to_all() {
 		check_ajax_referer( 'apply_to_all' );
 
-		$type            = ! empty( $_POST['type'] ) ? sanitize_text_field( $_POST['type'] ) : '';
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
+
+		$type            = ! empty( $_POST['type'] ) ? sanitize_text_field( wp_unslash( $_POST['type'] ) ) : '';
 		$current_blog_id = get_current_blog_id();
 		$model           = \eoxia\ODT_Class::g()->get_default_model( $type );
-		$file_path       = str_replace( '\\', '/', get_attached_file( $model['id'] ) );
+		$file_path       = ! empty( $model['id'] ) ? str_replace( '\\', '/', get_attached_file( (int) $model['id'] ) ) : '';
+
+		if ( empty( $file_path ) || ! file_exists( $file_path ) ) {
+			wp_send_json_error();
+		}
 
 		$sites = get_sites();
 		if ( ! empty( $sites ) ) {
 			foreach ( $sites as $site ) {
 				if ( (int) $site->blog_id !== (int) $current_blog_id ) {
 					switch_to_blog( $site->blog_id );
-					\digi\Handle_Model_Class::g()->upload_model( $type, $file_path );
+					if ( class_exists( '\digi\Handle_Model_Class' ) ) {
+						\digi\Handle_Model_Class::g()->upload_model( $type, $file_path );
+					}
 				}
 			}
 

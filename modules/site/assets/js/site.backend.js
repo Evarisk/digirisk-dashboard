@@ -12,6 +12,8 @@ window.eoxiaJS.digiriskDashboard.site.event = function() {
 		var data = {
 			action: 'sites_child_check_statut',
 			id: jQuery( this ).data( 'id' ),
+			'blog-id': jQuery( this ).data( 'blog-id' ),
+			_wpnonce: jQuery( this ).data( 'nonce' )
 		};
 
 		var _this = jQuery( this );

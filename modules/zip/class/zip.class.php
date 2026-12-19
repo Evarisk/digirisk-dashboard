@@ -136,19 +136,21 @@ class ZIP_Class extends Document_Class {
 
 		if ( ! empty( $files_details ) ) {
 			foreach ( $files_details as $file_details ) {
-				if ( ! empty( $file_details['url'] ) && ! empty( $file_details['filename'] ) ) {
-					$context = null;
+				if ( ! empty( $file_details['url'] ) && ! empty( $file_details['filename'] ) && wp_http_validate_url( $file_details['url'] ) ) {
+					$request_args = array(
+						'sslverify' => apply_filters( 'digirisk_dashboard_sslverify', true ),
+					);
 
 					if ( ! empty( $file_details['auth_user'] ) && ! empty( $file_details['auth_password'] ) ) {
-						$context = stream_context_create( array(
-							"http" => array(
-								"header" => "Authorization: Basic " . base64_encode( $file_details['auth_user'] . ':' . $file_details['auth_password'] ),
-							)
-						) );
+						$request_args['headers'] = array(
+							'Authorization' => 'Basic ' . base64_encode( $file_details['auth_user'] . ':' . $file_details['auth_password'] ),
+						);
 					}
 
-					$donwload_file = file_get_contents( $file_details['url'], false, $context );
-					$zip->addFromString( $file_details['filename'], $donwload_file );
+					$remote_response = wp_remote_get( $file_details['url'], $request_args );
+					if ( ! is_wp_error( $remote_response ) && 200 === wp_remote_retrieve_response_code( $remote_response ) ) {
+						$zip->addFromString( basename( $file_details['filename'] ), wp_remote_retrieve_body( $remote_response ) );
+					}
 				}
 			}
 		}

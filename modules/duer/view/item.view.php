@@ -93,6 +93,7 @@ defined( 'ABSPATH' ) || exit; ?>
 
 	<div class="table-cell text-center">
 		<span data-action="digi_dashboard_load_modal_duer_site"
+			data-nonce="<?php echo esc_attr( wp_create_nonce( 'digi_dashboard_load_modal_duer_site' ) ); ?>"
 			data-id="<?php echo esc_attr( $duer->data['id'] ); ?>"
 			data-title="Sites concernés"
 			class="wpeo-modal-event wpeo-button-pulse">
