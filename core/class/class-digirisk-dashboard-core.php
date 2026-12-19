@@ -103,9 +103,11 @@ class Class_Digirisk_Dashboard_Core extends \eoxia\Singleton_Util {
 	 * @since 0.1.0
 	 */
 	public function display_network() {
-		if ( is_multisite() ) {
+		$url = '';
+
+		if ( is_multisite() && ! empty( \eoxia\Config_Util::$init['digirisk'] ) ) {
 			$version = (int) str_replace( '.', '', \eoxia\Config_Util::$init['digirisk']->version );
-			if ( 3 === strlen( $version ) ) {
+			if ( 3 === strlen( (string) $version ) ) {
 				$version *= 10;
 			}
 
@@ -121,15 +123,20 @@ class Class_Digirisk_Dashboard_Core extends \eoxia\Singleton_Util {
 					if ( (int) $version > (int) $last_update_version && ! empty( $digirisk_core['installed'] ) ) {
 						delete_option( \eoxia\Config_Util::$init['digirisk']->key_waiting_updates );
 						$url = admin_url( 'admin.php?page=digirisk-update' );
+						restore_current_blog();
 						break;
 					}
-				}
 
-				restore_current_blog();
+					restore_current_blog();
+				}
 			}
 		}
 
-		echo '<a href="' . $url . '">Lancer la MAJ</a>';
+		if ( ! empty( $url ) ) {
+			echo '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Lancer la MAJ', 'digirisk-dashboard' ) . '</a>';
+		} else {
+			echo '<p>' . esc_html__( 'Tous les sites DigiRisk sont déjà à jour.', 'digirisk-dashboard' ) . '</p>';
+		}
 	}
 }
 
