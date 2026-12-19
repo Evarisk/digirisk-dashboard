@@ -3,7 +3,7 @@ Contributors: Evarisk
 Tags: Evaluation des risques, document unique, risques professionnels, audit risques, risques humains, digirisk, digi risk, evarisk, eva risk, risk, risks, risque, risques
 Donate link: http://www.evarisk.com/document-unique-logiciel
 Requires at least: 4.4
-Tested up to: 5.5.1
+Tested up to: 7.2
 Stable tag: 1.0.0
 
 DigiRisk Dashboard handle MU WordPress instance of DigiRisk.
