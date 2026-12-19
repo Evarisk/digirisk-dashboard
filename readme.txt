@@ -4,7 +4,7 @@ Tags: Evaluation des risques, document unique, risques professionnels, audit ris
 Donate link: http://www.evarisk.com/document-unique-logiciel
 Requires at least: 4.4
 Tested up to: 7.2
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 
 DigiRisk Dashboard handle MU WordPress instance of DigiRisk.
 
@@ -33,6 +33,13 @@ The installation of the plugin can be done in two ways:
 1. Dashboard
 
 == Changelog ==
+
+= Version 1.0.1 =
+
+* Fix - Compatibilité PHP 8.1+ / 8.3 (eo-framework, initialisation de `$url` dans `display_network()`).
+* Fix - Compatibilité sous-sites sans DigiRisk actif (`PLUGIN_DIGIRISK_*` et vue `handle_model`).
+* Security - Contrôles de droits et nonces sur les endpoints AJAX/REST, validation URL/SSL et requêtes préparées.
+* Chore - Testé jusqu'à WordPress 7.2.
 
 = Version 1.0.0 =
 
