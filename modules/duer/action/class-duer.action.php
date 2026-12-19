@@ -50,6 +50,12 @@ class Class_DUER_Action {
 	 * @return void
 	 */
 	public function callback_load_modal_generate_duer() {
+		check_ajax_referer( 'digi_dashboard_load_modal_generate_duer' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
+
 		$model_site_id       = ! empty( $_POST['model_site_id'] ) ? (int) $_POST['model_site_id'] : 0;
 		$sites_id            = ! empty( $_POST['sites_id'] ) ? (array) $_POST['sites_id'] : array();
 		$date_debut_audit    = ! empty( $_POST['dateDebutAudit'] ) ? sanitize_text_field( wp_unslash( $_POST['dateDebutAudit'] ) ) : ''; // WPCS: input var ok.
@@ -122,6 +128,12 @@ class Class_DUER_Action {
 	 * @since 0.2.0
 	 */
 	public function callback_load_modal_duer_site() {
+		check_ajax_referer( 'digi_dashboard_load_modal_duer_site' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
+
 		$id = ! empty( $_POST['id'] ) ? (int) $_POST['id'] : 0;
 
 		if ( empty( $id ) ) {
@@ -150,6 +162,11 @@ class Class_DUER_Action {
 	 * @since 0.2.0
 	 */
 	public function ajax_generate() {
+		check_ajax_referer( 'digi_dashboard_generate' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
 
 		$id                  = ! empty( $_POST['id'] ) ? (int) $_POST['id'] : 0;
 		$type                = ! empty( $_POST['type'] ) ? sanitize_text_field( $_POST['type'] ) : '';
@@ -301,6 +318,12 @@ class Class_DUER_Action {
 	}
 
 	public function reload_view() {
+		check_ajax_referer( 'close_modal_duer' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
+
 		ob_start();
 		DUER_Class::g()->display_table();
 		wp_send_json_success( array(
@@ -312,6 +335,12 @@ class Class_DUER_Action {
 	}
 
 	public function select_sites_modal() {
+		check_ajax_referer( 'modal_select_sites' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
+
 		$sites     = get_option( \eoxia\Config_Util::$init['digirisk_dashboard']->site->site_key, array() );
 		if ( ! empty( $sites ) ) {
 			foreach ( $sites as &$site ) {

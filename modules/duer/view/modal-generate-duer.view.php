@@ -16,7 +16,7 @@ namespace digirisk_dashboard;
 
 defined( 'ABSPATH' ) || exit; ?>
 
-<div class="wpeo-modal duer-modal-generate modal-force-display">
+<div class="wpeo-modal duer-modal-generate modal-force-display" data-nonce="<?php echo esc_attr( wp_create_nonce( 'digi_dashboard_generate' ) ); ?>">
 	<div class="modal-container">
 
 		<!-- Entête -->
@@ -64,6 +64,7 @@ defined( 'ABSPATH' ) || exit; ?>
 		<!-- Footer -->
 		<div class="modal-footer">
 			<a class="wpeo-button button-main button-uppercase modal-close close-duer-modal action-attribute"
+				data-nonce="<?php echo esc_attr( wp_create_nonce( 'close_modal_duer' ) ); ?>"
 				data-action="close_modal_duer"><span><?php esc_html_e( 'Fermer', 'digirisk-dashboard' ); ?></span></a>
 		</div>
 	</div>

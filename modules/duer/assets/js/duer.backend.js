@@ -98,7 +98,8 @@ window.eoxiaJS.digiriskDashboard.duer.loadedModalGenerateDuerSuccess = function(
 
 window.eoxiaJS.digiriskDashboard.duer.generate = function( args ) {
 	var data = {
-		action: 'digi_dashboard_generate'
+		action: 'digi_dashboard_generate',
+		_wpnonce: jQuery( '.duer-modal-generate' ).data( 'nonce' )
 	};
 
 	var line = jQuery( '.duer-modal-generate li:not(.completed):first' );

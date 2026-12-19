@@ -65,7 +65,7 @@ defined( 'ABSPATH' ) || exit; ?>
 
 						</span>
 					</div>
-					<div class="table-cell table-50 statut" data-id="<?php echo esc_attr( $id ); ?>" data-blog-id="<?php echo esc_attr( $site['blog_id'] ); ?>" style="color: grey;"><i data-direction="left" class="fas fa-circle"></i></div>
+					<div class="table-cell table-50 statut" data-id="<?php echo esc_attr( $id ); ?>" data-blog-id="<?php echo esc_attr( $site['blog_id'] ); ?>" data-nonce="<?php echo esc_attr( wp_create_nonce( 'sites_child_check_statut' ) ); ?>" style="color: grey;"><i data-direction="left" class="fas fa-circle"></i></div>
 					<div class="table-cell table-150 table-end" data-title="Actions">
 						<div class="wpeo-button button-square-40 button-transparent wpeo-modal-event"
 						data-id="<?php echo esc_attr( $id ); ?>"

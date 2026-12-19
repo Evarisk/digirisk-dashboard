@@ -100,6 +100,7 @@ defined( 'ABSPATH' ) || exit; ?>
 	<div class="table-cell">
 		<span data-parent="table-cell"
 					data-action="modal_select_sites"
+					data-nonce="<?php echo esc_attr( wp_create_nonce( 'modal_select_sites' ) ); ?>"
 					data-title="Selectionner les sites concernés"
 					aria-label="<?php esc_attr_e( 'Veuillez sélectionner un site générique' ); ?>"
 					data-tooltip-persist="true"
@@ -117,6 +118,7 @@ defined( 'ABSPATH' ) || exit; ?>
 			<div></div>
 			<div class="action-input add wpeo-button button-blue button-square-50"
 					data-parent="table-row"
+					data-nonce="<?php echo esc_attr( wp_create_nonce( 'digi_dashboard_load_modal_generate_duer' ) ); ?>"
 					data-action="digi_dashboard_load_modal_generate_duer">
 					<i class="button-icon fas fa-plus"></i>
 			</div>

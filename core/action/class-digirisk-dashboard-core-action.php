@@ -145,7 +145,13 @@ class Class_Digirisk_Dashboard_Action {
 	 * @since 0.2.0
 	 */
 	public function callback_load_tab() {
-		$type = ! empty( $_POST['type'] ) ? sanitize_text_field( $_POST['type'] ) : '';
+		check_ajax_referer( 'digi_dashboard_load_tab' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
+
+		$type = ! empty( $_POST['type'] ) ? sanitize_text_field( wp_unslash( $_POST['type'] ) ) : '';
 		$view = '';
 
 		ob_start();
@@ -182,10 +188,18 @@ class Class_Digirisk_Dashboard_Action {
 	public function callback_apply_to_all() {
 		check_ajax_referer( 'apply_to_all' );
 
-		$type            = ! empty( $_POST['type'] ) ? sanitize_text_field( $_POST['type'] ) : '';
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
+
+		$type            = ! empty( $_POST['type'] ) ? sanitize_text_field( wp_unslash( $_POST['type'] ) ) : '';
 		$current_blog_id = get_current_blog_id();
 		$model           = \eoxia\ODT_Class::g()->get_default_model( $type );
-		$file_path       = str_replace( '\\', '/', get_attached_file( $model['id'] ) );
+		$file_path       = ! empty( $model['id'] ) ? str_replace( '\\', '/', get_attached_file( (int) $model['id'] ) ) : '';
+
+		if ( empty( $file_path ) || ! file_exists( $file_path ) ) {
+			wp_send_json_error();
+		}
 
 		$sites = get_sites();
 		if ( ! empty( $sites ) ) {
